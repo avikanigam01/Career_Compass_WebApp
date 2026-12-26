@@ -1,85 +1,48 @@
-# 🧭 Career Compass
+# Career Compass
 
-**Career Compass** is an interactive web application designed to help users discover career paths that align with their interests, strengths, and preferences. Through a thoughtfully designed questionnaire and a personalized recommendation system, the platform guides users toward suitable career domains while providing actionable insights, learning roadmaps, internship readiness tips, and industry information.
+A Python and Streamlit app for students choosing a small project to explore a career direction. Compare software, data and AI, design, and business. Each result shows which answers contributed and which skills to practise next.
 
-The goal of Career Compass is not only to recommend careers but also to encourage self-discovery and informed decision-making by helping users better understand their own skills and aspirations.
+[Review the scoring rules](app.py) · [Read the tests](test_compass.py) · [Inspect a passing run](https://github.com/avikanigam01/Career_Compass_WebApp/actions/runs/51948694615)
 
----
+## Try a comparison
 
-## ✨ Features
+In a clean Python 3.12 environment run the following from the repository root.
 
-* 📝 **Know Yourself Assessment** – A set of introspective questions that encourage users to reflect on their personality, interests, motivations, and working style.
-* 🧭 **Find Your North** – Career-focused questions that evaluate preferences and map them to suitable domains.
-* 🎯 **Personalized Career Recommendations** based on user responses.
-* 🚀 **Personality Insights** explaining why a particular career category is a strong match.
-* 📊 **Career Match Scores** with visual progress indicators.
-* 💼 **Suggested Career Paths** across different domains.
-* ⭐ **Internship Readiness Tips** to help users prepare for industry opportunities.
-* 💰 **Salary Snapshots** providing approximate compensation insights for selected careers.
-* 🗺️ **Learning Roadmaps** outlining important skills and technologies to learn.
-* 💡 **Personalized Advice** to guide users on their next steps.
-* 🎨 **Modern UI** featuring a custom pastel gradient theme inspired by contemporary design aesthetics for an engaging and welcoming experience.
+~~~bash
+python -m pip install -r requirements.txt
+python -m unittest -v test_compass
+python -m streamlit run app.py
+~~~
 
----
+Choose **Building apps and software**, **Computer Science**, **Working with data**, **Data and Research** and **Create content or designs**. Software and data each receive two votes and design receives one. Select Data & AI to explore the tie. Mark Python as practised and NumPy moves to the front of the suggested list.
 
-## 🛠️ Tech Stack
+## How the result is built
 
-* **Python**
-* **Streamlit** – for building the interactive web application
-* **HTML & CSS (via Streamlit Markdown)** – for custom styling and responsive layouts
-* **Custom Rule-Based Recommendation Engine** – for career matching logic
-* **Git & GitHub** – for version control and project management
+~~~mermaid
+flowchart TD
+    A[Five preferences] --> B{All choices valid?}
+    B -->|No| C[Explain missing input]
+    B -->|Yes| D[Count votes and retain each reason]
+    D --> E[Show all leaders and alternatives]
+    E --> F[Selected track]
+    G[Self-reported skills] --> H[Ordered skill gaps]
+    F --> H
+    H --> I[Up to three topics and a sample project]
+~~~
 
----
+The form keeps the last submitted comparison in Streamlit session state. No database, external model or account is required. A tied result requires an explicit selection. Each choice contributes one vote, so the denominator stays at five even when preferences are mixed.
 
-## 🧠 Recommendation Logic
+## Evidence and limits
 
-The current version uses a structured scoring system where user responses contribute to different career categories. Based on cumulative scores, the application identifies the strongest career fit and presents relevant recommendations along with supporting guidance.
+The [six tests](test_compass.py) cover all 1,024 combinations against a counting reference, the previously mismatched environment labels, invalid input, skill filtering, form submission and a tied result. Equal counts across a uniform grid verify symmetry of the rule. They cannot establish usefulness for real students. A single answer can relate to more than one discipline. Skills are self-reported. The app makes no salary or hiring predictions.
 
-Current career domains include:
+## Progress dashboard
 
-* 💻 Software & Technology
-* 📊 Data & AI
-* 🎨 Design & Creativity
-* 👑 Management & Business
+- **Completed and verified** — deterministic ranking, tied results, input checks, skills filtering and Streamlit interaction tests in [Actions](https://github.com/avikanigam01/Career_Compass_WebApp/actions/runs/51948694615).
+- **Implemented but not fully verified** — track-specific roadmap and project content need feedback from students.
+- **In progress** — review of the branch before release.
+- **Not started** — evaluation with consenting users, mobile visual review and deployment of this branch.
 
-The architecture is intentionally modular, making it easy to expand with additional domains and AI-powered recommendation models in future versions.
+## Contributions
 
----
-
-## 🎯 Project Objectives
-
-* Help users explore careers through self-assessment.
-* Make career discovery interactive and engaging.
-* Present practical guidance beyond simple recommendations.
-* Demonstrate full-stack thinking using Python and Streamlit.
-* Create a beginner-friendly yet polished portfolio project.
-
----
-
-## 🚀 Future Enhancements
-
-Planned improvements include:
-
-* 🤖 AI-powered personalized career guidance
-* 📚 Expansion to a broader range of career domains
-* 🖼️ Rich illustrations and personality-specific visuals
-* 📄 Downloadable personalized career reports
-* 🌍 More comprehensive career datasets and insights
-* 📈 Smarter recommendation algorithms with machine learning integration
-
----
-
-## 👩‍💻 About the Developer
-
-Career Compass was designed and developed by **Avika Nigam** as a project that combines technology, creativity, and user-centered design. Built with a focus on clean interfaces and meaningful recommendations, the project reflects a commitment to continuous learning and creating solutions that can positively impact users exploring their future careers.
-
----
-
-## 📌 Disclaimer
-
-Career Compass is intended for educational and exploratory purposes only. The recommendations are based on user responses and predefined matching logic and should be used as guidance rather than definitive career advice.
-
----
-
-### ✨ *Discover yourself. Find your direction. Shape your future.*
+Avika Nigam designed and developed the original Career Compass. This review branch uses Codex-assisted changes to the form, scoring, skill suggestions, tests, CI and documentation. It retains the original career lists, illustrations, advice and topic sequences.
