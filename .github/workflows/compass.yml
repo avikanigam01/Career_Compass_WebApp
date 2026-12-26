@@ -1,0 +1,24 @@
+name: Career Compass checks
+on:
+  push:
+    branches: [explainable-paths, main]
+    paths: ['**.py', 'requirements.txt', '.github/workflows/compass.yml']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install streamlit==1.51.0
+      - run: python -m pip check
+      - name: Test ranking and Streamlit
+        run: python -m unittest -v test_compass
